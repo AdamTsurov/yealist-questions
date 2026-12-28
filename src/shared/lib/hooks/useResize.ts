@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from 'react'
 
 export const useResize = (
-  data: unknown[], // или конкретный тип, например Skill[]
+  data: unknown[],
   ref: RefObject<HTMLDivElement | null>,
   collapsedHeight: number
 ) => {

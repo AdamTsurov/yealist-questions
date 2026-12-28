@@ -21,25 +21,31 @@ export const questionsFiltersSlice = createSlice({
 
     setTitle: (state, action) => {
       state.title = action.payload
+      state.page = 1
     },
 
     setSpecializations: (state, action) => {
       state.specializations = action.payload
+      state.page = 1
     },
 
     setKeywords: (state, action) => {
       state.keywords = action.payload
+      state.page = 1
     },
 
     setSkills: (state, action) => {
       state.skills = action.payload
+      state.page = 1
     },
 
     setRate: (state, action) => {
       state.rate = action.payload
+      state.page = 1
     },
 
     toggleSelectSpecialization: (state, action) => {
+      state.page = 1
       const id = action.payload
 
       if (state.specializations.includes(id)) {
@@ -50,6 +56,7 @@ export const questionsFiltersSlice = createSlice({
     },
 
     toggleSelectSkill: (state, action) => {
+      state.page = 1
       const id = action.payload
 
       if (state.skills.includes(id)) {
@@ -60,6 +67,7 @@ export const questionsFiltersSlice = createSlice({
     },
 
     toggleSelectRating: (state, action) => {
+      state.page = 1
       const id = action.payload
 
       if (state.rate.includes(id)) {
@@ -70,6 +78,7 @@ export const questionsFiltersSlice = createSlice({
     },
 
     toggleSelectComplexity: (state, action) => {
+      state.page = 1
       const id = action.payload
 
       if (state.complexityRanges.includes(id)) {
@@ -78,7 +87,7 @@ export const questionsFiltersSlice = createSlice({
         state.complexityRanges.push(id)
       }
     },
-    
+
     resetFilters: () => initialState,
   },
 })
