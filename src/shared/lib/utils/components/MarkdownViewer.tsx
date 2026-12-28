@@ -2,6 +2,7 @@ import React from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import parse, { Element, Text, type HTMLReactParserOptions } from 'html-react-parser'
+import type { ChildNode } from 'domhandler'
 import DOMPurify from 'dompurify'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
@@ -24,7 +25,7 @@ const isMarkdown = (text: string) => {
   return text.includes('```') || text.includes('## ')
 }
 
-const extractTextFromNode = (children: any[]): string => {
+const extractTextFromNode = (children: ChildNode[]): string => {
   let text = ''
   for (const child of children) {
     if (child instanceof Text) {
@@ -56,22 +57,20 @@ export const MarkdownViewer: React.FC<ContentViewerProps> = ({ content }) => {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            // @ts-ignore
-            code({ inline, className, children, ...props }) {
+            code({ className, children, ...props }) {
               const match = /language-(\w+)/.exec(className || '')
               const { ref, ...rest } = props
 
-              return !inline && match ? (
+              return match ? (
                 <SyntaxHighlighter
-                  style={vscDarkPlus as any}
+                  style={vscDarkPlus as unknown as { [key: string]: React.CSSProperties }}
                   language={match[1]}
                   PreTag="div"
-                  {...rest}
                 >
                   {String(children).replace(/\n$/, '')}
                 </SyntaxHighlighter>
               ) : (
-                <code className={className} ref={ref as any} {...rest}>
+                <code className={className} ref={ref} {...rest}>
                   {children}
                 </code>
               )
@@ -99,7 +98,11 @@ export const MarkdownViewer: React.FC<ContentViewerProps> = ({ content }) => {
           const rawCodeString = extractTextFromNode(codeNode.children)
 
           return (
-            <SyntaxHighlighter style={vscDarkPlus as any} language={language} PreTag="div">
+            <SyntaxHighlighter
+              style={vscDarkPlus as unknown as { [key: string]: React.CSSProperties }}
+              language={language}
+              PreTag="div"
+            >
               {rawCodeString.trim()}
             </SyntaxHighlighter>
           )
