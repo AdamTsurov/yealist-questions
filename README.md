@@ -43,10 +43,17 @@
    ```
 
 4. Запустите проект в режиме разработки:
+   <<<<<<< HEAD
 
-   ```bash
-   npm run dev
-   ```
+=======
+
+> > > > > > > origin/main
+
+```bash
+npm run dev
+```
+
+<<<<<<< HEAD
 
 ## Доступные скрипты
 
@@ -54,3 +61,12 @@
 - `npm run build` — проверка типов TypeScript и сборка production-бандла
 - `npm run lint` — проверка кода линтером ESLint
 - `npm run test` — запуск юнит- и компонентных тестов (Vitest)
+  \=======
+
+### Доступные скрипты
+
+- `npm run dev` — запуск dev-сервера Vite
+- `npm run build` — проверка типов TypeScript и сборка production-бандла
+- `npm run lint` — проверка кода линтером ESLint
+
+> > > > > > > origin/main
